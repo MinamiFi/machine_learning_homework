@@ -59,3 +59,13 @@ class ResponseCache:
 
     def __len__(self) -> int:
         return len(self._mem)
+
+    def __bool__(self) -> bool:
+        """缓存对象永远为真，哪怕还没装任何条目。
+
+        没有这个方法时，`__len__` 会让空缓存被判定为假值，
+        于是所有 `if cache:` 都会跳过——第一次运行（缓存为空）时
+        写入分支永远不执行，缓存等于没开。实测主实验 L2 的
+        cache_hits=0 / cache_misses=0 就是这个原因。
+        """
+        return True

@@ -61,6 +61,7 @@ exp/runs/*
 !exp/runs/20261124_081620_jga_api_full/
 !exp/runs/20261124_094210_eval_l2_l2_main_api2/
 !exp/runs/20261214_105632_resolve_disputes/
+!exp/runs/20261214_121940_eval_l2_summary_l2_sum_v2/
 
 # ==== 汇报 PPT：pptx 与 pdf 都进仓库（共约 570 KB） ====
 # pdf 由 LibreOffice 转换，但没装 LibreOffice / 中文字体的机器无法重建，

@@ -30,7 +30,7 @@ from src.common import exp_root, get_logger, path_of  # noqa: E402
 
 log = get_logger("make_delivery")
 
-# verify_docs.py 与 make_figures.py 实际引用的 13 个权威 run（与根 .gitignore 白名单一致）
+# verify_docs.py 与 make_figures.py 实际引用的 14 个权威 run（与根 .gitignore 白名单一致）
 AUTHORITATIVE_RUNS = [
     "20261124_021731_scorer_scorer_base_s0_s0",
     "20261124_092829_eval_l1_eval_l1_full2",
@@ -45,6 +45,7 @@ AUTHORITATIVE_RUNS = [
     "20261124_081620_jga_api_full",
     "20261124_094210_eval_l2_l2_main_api2",
     "20261214_105632_resolve_disputes",
+    "20261214_121940_eval_l2_summary_l2_sum_v2",
 ]
 
 # 交付/training_logs 里放哪些运行日志
@@ -65,6 +66,7 @@ DELIVERED_DOCS = {
     "exp/docs/L2_JGA校验.md": "标签校验_JGA.md",
     "exp/docs/反事实删除校验.md": "标签校验_反事实删除.md",
     "exp/docs/标签抽检.md": "标签校验_模拟抽检.md",
+    "exp/docs/选做2_摘要压缩.md": "选做2_摘要压缩.md",
 }
 
 # 日志里的绝对路径替换（避免把本机目录结构带进仓库）。
