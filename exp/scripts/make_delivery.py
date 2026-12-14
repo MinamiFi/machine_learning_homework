@@ -30,7 +30,7 @@ from src.common import exp_root, get_logger, path_of  # noqa: E402
 
 log = get_logger("make_delivery")
 
-# verify_docs.py 与 make_figures.py 实际引用的 12 个权威 run（与根 .gitignore 白名单一致）
+# verify_docs.py 与 make_figures.py 实际引用的 13 个权威 run（与根 .gitignore 白名单一致）
 AUTHORITATIVE_RUNS = [
     "20261124_021731_scorer_scorer_base_s0_s0",
     "20261124_092829_eval_l1_eval_l1_full2",
@@ -44,6 +44,7 @@ AUTHORITATIVE_RUNS = [
     "20261124_033153_spot_check2_n200",
     "20261124_081620_jga_api_full",
     "20261124_094210_eval_l2_l2_main_api2",
+    "20261214_105632_resolve_disputes",
 ]
 
 # 交付/training_logs 里放哪些运行日志

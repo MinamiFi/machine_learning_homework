@@ -37,6 +37,7 @@ const TEAL = '4E9A8F';
 const BRICK = 'B4504A';
 const SLATE = '7A8CA8';
 const SAND = 'E8DCC8';
+const PURPLE = '6B5B95';   // J4 删除探针专用（与三判据色区分）
 
 const HEAD = 'Microsoft YaHei';
 const BODY = 'Microsoft YaHei';
@@ -270,7 +271,7 @@ pres.addSection({ title: '第一部分 · 问题与方案' });
 
   s.addShape(S.roundRect, { x: 7.45, y: 4.18, w: 5.1, h: 1.95, fill: { color: INK }, line: { color: INK }, rectRadius: 0.06 });
   txt(s, '交付物', { x: 7.7, y: 4.34, w: 4.6, h: 0.28, fontSize: 11.5, bold: true, color: AMBER });
-  txt(s, '报告与实验报告（合并为一份，44K 字）\n四模块代码 + 48 项单元自检\n训练日志 · 消融原始结果 · 7 张图', {
+  txt(s, '报告与实验报告（合并为一份，约 1 万字）\n四模块代码 + 48 项单元自检\n训练日志 · 消融原始结果 · 7 张图', {
     x: 7.7, y: 4.68, w: 4.6, h: 1.3, fontSize: 11, color: 'D7DEEA', lineSpacingMultiple: 1.45,
   });
 
@@ -1367,14 +1368,14 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
   const s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: '第五部分 · 校验与讨论' });
   title(s, '标签可信吗：三个独立口径');
 
-  txt(s, '如果标签本身是错的，前面所有结论都不成立。因此用三种互相独立的方式交叉验证。', {
+  txt(s, '如果标签本身是错的，前面所有结论都不成立。因此用三种互相独立的方式交叉验证；判据之间的分歧再由 J4 删除探针逐个裁定。', {
     x: 0.78, y: 1.42, w: 11.8, h: 0.32, fontSize: 11, color: INK2,
   });
 
   const cols = [
     ['口径一', '反事实删除（覆盖率）', '10.56×', '同分母配对下，删重要轮的信息丢失率是删不重要轮的倍数', 'test 10.56× · dev 13.23× · train 10.71×', AMBER],
     ['口径二', 'JGA（LLM 答题）', '−0.6755', '删重要轮后答对率从 0.9174 掉到 0.2477（p<0.001）', '607 段 / 1,332 槽位 / DeepSeek-V4.1-Flash', TEAL],
-    ['口径三', '模拟抽检（Cohen κ）', '0.43–0.50', '标签与两个规则判据达到中等一致', 'κ(J2,J3)=0.707，说明判据本身稳定', SLATE],
+    ['口径三', '模拟抽检（Cohen κ）', '0.43–0.50', '标签与两个规则判据达到中等一致', 'κ(J2,J3)=0.707，说明判据本身稳定\n10 条分歧由 J4 删除探针裁定', SLATE],
   ];
   cols.forEach(([k, name, big, desc, foot, col], i) => {
     const x = 0.78 + i * 4.05;
@@ -1388,11 +1389,11 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
 
   s.addShape(S.roundRect, { x: 0.78, y: 5.75, w: 11.8, h: 0.72, fill: { color: INK }, line: { color: INK }, rectRadius: 0.05 });
   txt(s, '两个限定', { x: 1.0, y: 5.86, w: 1.1, h: 0.26, fontSize: 9.5, color: AMBER, bold: true });
-  txt(s, '① κ 是模拟值而非人工校验（无时间标注，已导出 60 条 CSV 待填）　② 标签标的是「引入」而非「必要」，49.2% 轮次在集合覆盖下可删', {
+  txt(s, '① κ 是模拟值而非人工校验（60 条 CSV 已填满：50 条 J2/J3 + 10 条 J4 裁定）　② 标签标的是「引入」而非「必要」，49.2% 轮次在集合覆盖下可删', {
     x: 2.15, y: 5.84, w: 10.2, h: 0.5, fontSize: 9.5, color: 'D7DEEA', lineSpacingMultiple: 1.26,
   });
 
-  s.addNotes('三个口径方向一致才敢用这个标签。两个限定必须同时说明：κ 是模拟值、标签是「引入」不是「必要」。');
+  s.addNotes('三个口径方向一致才敢用这个标签。两个限定必须同时说明：κ 是模拟值、标签是「引入」不是「必要」。抽检表 10 条判据分歧已用 J4 删除探针裁定（全判 0），但那也是自动化判据，不是人。');
 }
 
 // ============================================================
@@ -1494,25 +1495,26 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
   const s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: '第五部分 · 校验与讨论' });
   title(s, '口径三：模拟抽检（Cohen κ）');
 
-  txt(s, '做法：设计两个与主标签独立但不同的规则判据 J2、J3，在 60 条样本上计算它们与主标签的一致性。这是一致性检验，不是人工校验。', {
+  txt(s, '做法：设计三个与主标签独立但不同的判据 J2（末次提及）、J3（唯一支撑）、J4（删除探针），在 60 条样本上计算它们与主标签的一致性。这是一致性检验，不是人工校验。', {
     x: 0.78, y: 1.42, w: 11.8, h: 0.34, fontSize: 10.5, color: INK2,
   });
 
-  statCard(s, { x: 0.78, y: 1.88, w: 2.9, h: 1.6, value: '0.430', label: 'κ(标签, J2)', accent: AMBER });
-  statCard(s, { x: 3.9, y: 1.88, w: 2.9, h: 1.6, value: '0.500', label: 'κ(标签, J3)', accent: TEAL });
-  statCard(s, { x: 7.02, y: 1.88, w: 2.9, h: 1.6, value: '0.707', label: 'κ(J2, J3)', accent: INK });
-  s.addShape(S.roundRect, { x: 10.14, y: 1.88, w: 2.44, h: 1.6, fill: { color: MIST }, line: { color: MIST }, rectRadius: 0.06 });
-  txt(s, '中等一致', { x: 10.36, y: 2.02, w: 2.0, h: 0.34, fontSize: 14, bold: true, color: INK, fontFace: HEAD });
-  txt(s, '按 Landis & Koch 标准，0.41–0.60 属 moderate', { x: 10.36, y: 2.4, w: 2.0, h: 0.9, fontSize: 9, color: INK2, lineSpacingMultiple: 1.3 });
+  statCard(s, { x: 0.78, y: 1.88, w: 2.15, h: 1.6, value: '0.430', label: 'κ(标签, J2)', accent: AMBER });
+  statCard(s, { x: 3.05, y: 1.88, w: 2.15, h: 1.6, value: '0.500', label: 'κ(标签, J3)', accent: TEAL });
+  statCard(s, { x: 5.32, y: 1.88, w: 2.15, h: 1.6, value: '0.707', label: 'κ(J2, J3)', accent: INK });
+  statCard(s, { x: 7.59, y: 1.88, w: 2.15, h: 1.6, value: '0.439', label: 'κ(标签, J4)', accent: PURPLE });
+  s.addShape(S.roundRect, { x: 9.86, y: 1.88, w: 2.72, h: 1.6, fill: { color: MIST }, line: { color: MIST }, rectRadius: 0.06 });
+  txt(s, '中等一致', { x: 10.08, y: 2.02, w: 2.3, h: 0.34, fontSize: 14, bold: true, color: INK, fontFace: HEAD });
+  txt(s, '按 Landis & Koch 标准，0.41–0.60 属 moderate；J4 只在 40 条可测样本上算', { x: 10.08, y: 2.4, w: 2.3, h: 0.95, fontSize: 9, color: INK2, lineSpacingMultiple: 1.3 });
 
-  kicker(s, '怎么读这三个数', 0.78, 3.7, 6.0);
+  kicker(s, '怎么读这四个数', 0.78, 3.7, 6.0);
   const read = [
-    ['κ(标签, J2)=0.430 与 κ(标签, J3)=0.500', '两个独立判据与主标签都是中等一致 —— 方向一致但不完全重合，符合「弱监督标签」的预期。'],
+    ['κ(标签, J2)=0.430、κ(标签, J3)=0.500、κ(标签, J4)=0.439', '三个判据与主标签都是中等一致 —— 方向一致但不完全重合，符合「弱监督标签」的预期。'],
     ['κ(J2, J3)=0.707', '两个规则判据之间高度一致，说明判据本身稳定、可复现，不是随机波动。'],
-    ['若 κ(J2,J3) 也低', '那说明是判据设计有问题，而非标签有偏 —— 这个数是为了排除这种解释。'],
+    ['J4 删除探针：40 条可测 / 20 条不可测', '对 10 条 J2/J3 分歧逐个测「删掉这轮还能不能答对」，全部判 0；但那 20 条不可测说明有轮次压根不是任何槽位的支撑。'],
   ];
   read.forEach(([h, d], i) => {
-    const y = 4.04 + i * 0.74;
+    const y = 3.96 + i * 0.68;
     s.addShape(S.ellipse, { x: 0.8, y: y + 0.06, w: 0.14, h: 0.14, fill: { color: AMBER }, line: { color: AMBER } });
     txt(s, h, { x: 1.08, y, w: 11.3, h: 0.3, fontSize: 10.5, bold: true, color: INK });
     txt(s, d, { x: 1.08, y: y + 0.3, w: 11.3, h: 0.32, fontSize: 9.5, color: INK2, lineSpacingMultiple: 1.26 });
@@ -1520,11 +1522,11 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
 
   s.addShape(S.roundRect, { x: 0.78, y: 6.06, w: 11.8, h: 0.56, fill: { color: 'FBF0EF' }, line: { color: 'FBF0EF' }, rectRadius: 0.05 });
   txt(s, '必须说明的限定', { x: 1.0, y: 6.15, w: 1.7, h: 0.28, fontSize: 9.5, bold: true, color: BRICK });
-  txt(s, 'κ 是模拟值，不是人工校验。已导出 60 条 CSV 供人工填写，但本轮未完成标注。因此这一口径只能说明「规则之间一致」，不能替代人工金标准。', {
+  txt(s, 'κ 全是自动化判据，不是人工校验。60 条 CSV 已填满（50 条 J2/J3 + 10 条 J4 裁定），但真人复核仍未做。J4 在 10 条分歧上全判 0 几乎由构造决定，不能当独立证据。', {
     x: 2.75, y: 6.13, w: 9.6, h: 0.44, fontSize: 9, color: INK2, lineSpacingMultiple: 1.24,
   });
 
-  s.addNotes('模拟抽检是三个口径里最弱的一个，必须明确说明它不是人工校验。κ(J2,J3)=0.707 的作用是排除「判据设计有问题」这个解释。');
+  s.addNotes('模拟抽检是三个口径里最弱的一个，必须明确说明它不是人工校验。κ(J2,J3)=0.707 的作用是排除「判据设计有问题」这个解释。J4 删除探针把 10 条分歧全部裁定，但它的结论在分歧集上几乎由构造决定，真正的价值是全量 40 条可测样本上的 κ=0.4388。');
 }
 
 // ============================================================

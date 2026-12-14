@@ -1,0 +1,1408 @@
+{
+  "n_disputes": 60,
+  "n_testable": 40,
+  "n_untestable": 20,
+  "j4_equals_label": 29,
+  "j4_positive": 21,
+  "j4_positive_strict": 22,
+  "strict_loose_disagree": [
+    "PMUL1370.json"
+  ],
+  "label_vs_J4": {
+    "n": 40,
+    "agreement": 0.725,
+    "kappa": 0.4388,
+    "tp": 19,
+    "tn": 10,
+    "fp": 2,
+    "fn": 9,
+    "precision": 0.9048,
+    "recall": 0.6786,
+    "f1": 0.7755,
+    "pos_rate_a": 0.7,
+    "pos_rate_b": 0.525,
+    "kappa_ci": [
+      0.1748,
+      0.6978
+    ]
+  },
+  "seconds": 37.0,
+  "backbone": "api:DeepSeek-V4.1-Flash",
+  "cache": {
+    "hits": 0,
+    "misses": 356
+  },
+  "note": "J4 是自动化判据（删除探针），不是人工标注",
+  "rows": [
+    {
+      "dialogue_id": "PMUL0768.json",
+      "turn_idx": 0,
+      "label": 0,
+      "query": "I need a table for 6 on Tuesday. At 13:30.",
+      "slots": {
+        "restaurant-area": {
+          "gold": "centre",
+          "full_pred": "City Centre",
+          "minus_pred": "City Centre",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-area"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0228.json",
+      "turn_idx": 5,
+      "label": 0,
+      "query": "I only need one ticket please.",
+      "slots": {
+        "restaurant-area": {
+          "gold": "centre",
+          "full_pred": "city centre",
+          "minus_pred": "centre of town",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-area"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0638.json",
+      "turn_idx": 4,
+      "label": 0,
+      "query": "Ummm, I can swing just 2 nights if that is available.",
+      "slots": {
+        "hotel-people": {
+          "gold": "7",
+          "full_pred": "7",
+          "minus_pred": "7",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "hotel-stay": {
+          "gold": "4",
+          "full_pred": "4",
+          "minus_pred": "4",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "hotel-people",
+        "hotel-stay"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL0109.json",
+      "turn_idx": 1,
+      "label": 1,
+      "query": "Is the parking free??",
+      "slots": {
+        "restaurant-day": {
+          "gold": "friday",
+          "full_pred": "a party of 6 at noon on Friday",
+          "minus_pred": "moderately priced",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "restaurant-people": {
+          "gold": "6",
+          "full_pred": "6",
+          "minus_pred": "I don't have enough information to answe",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "restaurant-time": {
+          "gold": "12:00",
+          "full_pred": "noon on Friday",
+          "minus_pred": "restaurant one seven",
+          "full_ok": false,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "restaurant-day",
+        "restaurant-people"
+      ],
+      "broken_slots_strict": [
+        "restaurant-day",
+        "restaurant-people"
+      ],
+      "testable_slots": [
+        "restaurant-day",
+        "restaurant-people"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL3672.json",
+      "turn_idx": 3,
+      "label": 0,
+      "query": "Which ever is nicer. I will need some info on it too.",
+      "slots": {
+        "train-people": {
+          "gold": "3",
+          "full_pred": "3",
+          "minus_pred": "3",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-people"
+      ]
+    },
+    {
+      "dialogue_id": "MUL2060.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "How about trying just for one night, instead?",
+      "slots": {
+        "hotel-day": {
+          "gold": "sunday",
+          "full_pred": "Sunday",
+          "minus_pred": "Sunday",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-day": {
+          "gold": "sunday",
+          "full_pred": "Sunday",
+          "minus_pred": "Sunday",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Based on the context, the user wants to ",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-destination"
+      ],
+      "broken_slots_strict": [
+        "train-destination"
+      ],
+      "testable_slots": [
+        "hotel-day",
+        "train-day",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL2746.json",
+      "turn_idx": 1,
+      "label": 1,
+      "query": "That would work whats the postcode?",
+      "slots": {
+        "attraction-area": {
+          "gold": "south",
+          "full_pred": "south",
+          "minus_pred": "south",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "hotel-area": {
+          "gold": "south",
+          "full_pred": "south",
+          "minus_pred": "south",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "hotel-name": {
+          "gold": "aylesbray lodge guest house",
+          "full_pred": "Aylesbray Lodge Guest House",
+          "minus_pred": "Aylesbray",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "hotel-pricerange": {
+          "gold": "moderate",
+          "full_pred": "moderate",
+          "minus_pred": "Based on the conversation, the user aske",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "hotel-name",
+        "hotel-pricerange"
+      ],
+      "broken_slots_strict": [
+        "hotel-name",
+        "hotel-pricerange"
+      ],
+      "testable_slots": [
+        "attraction-area",
+        "hotel-area",
+        "hotel-name",
+        "hotel-pricerange"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1533.json",
+      "turn_idx": 2,
+      "label": 1,
+      "query": "Ive heard good things about the acorn guesthouse. What is their phone number? And do they have free wifi?",
+      "slots": {
+        "hotel-stars": {
+          "gold": "4",
+          "full_pred": "4",
+          "minus_pred": "4",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-people": {
+          "gold": "4",
+          "full_pred": "4",
+          "minus_pred": "4",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "hotel-stars",
+        "train-people"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL4716.json",
+      "turn_idx": 2,
+      "label": 1,
+      "query": "That should be all fr now.",
+      "slots": {
+        "train-day": {
+          "gold": "tuesday",
+          "full_pred": "Tuesday",
+          "minus_pred": "20:11",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-leaveat": {
+          "gold": "19:45",
+          "full_pred": "20:11",
+          "minus_pred": "20:11",
+          "full_ok": false,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-day"
+      ],
+      "broken_slots_strict": [
+        "train-day"
+      ],
+      "testable_slots": [
+        "train-day"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1351.json",
+      "turn_idx": 4,
+      "label": 1,
+      "query": "I'm going to need a taxi as well from the hotel to the restaurant that arrives at 16:45. Could I get the contact number and car type for that?",
+      "slots": {
+        "restaurant-time": {
+          "gold": "16:45",
+          "full_pred": "16:45",
+          "minus_pred": "The city stop restaurant",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "restaurant-time"
+      ],
+      "broken_slots_strict": [
+        "restaurant-time"
+      ],
+      "testable_slots": [
+        "restaurant-time"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0939.json",
+      "turn_idx": 5,
+      "label": 1,
+      "query": "What area is the Lynne Strover museum in?",
+      "slots": {
+        "attraction-type": {
+          "gold": "museum",
+          "full_pred": "museum",
+          "minus_pred": "museum",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "restaurant-name": {
+          "gold": "tandoori palace",
+          "full_pred": "Tandoori Palace",
+          "minus_pred": "Tandoori Palace",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "attraction-type",
+        "restaurant-name"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0466.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "Yes, I need 4 tickets.",
+      "slots": {
+        "attraction-type": {
+          "gold": "architecture",
+          "full_pred": "churches",
+          "minus_pred": "church",
+          "full_ok": false,
+          "minus_ok": false
+        },
+        "train-departure": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-departure"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1418.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "That won't be necessary. What is the postcode?",
+      "slots": {
+        "train-departure": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-leaveat": {
+          "gold": "14:45",
+          "full_pred": "15:02",
+          "minus_pred": "15:02",
+          "full_ok": false,
+          "minus_ok": false
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-departure"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1772.json",
+      "turn_idx": 4,
+      "label": 1,
+      "query": "That sounds great. PLease book for 7 people for 5 nights starting on friday.",
+      "slots": {
+        "train-people": {
+          "gold": "7",
+          "full_pred": "7",
+          "minus_pred": "three",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-people"
+      ],
+      "broken_slots_strict": [
+        "train-people"
+      ],
+      "testable_slots": [
+        "train-people"
+      ]
+    },
+    {
+      "dialogue_id": "MUL2130.json",
+      "turn_idx": 3,
+      "label": 1,
+      "query": "Yes, please book that train for 4 people.",
+      "slots": {
+        "train-arriveby": {
+          "gold": "21:15",
+          "full_pred": "21:15",
+          "minus_pred": "21:15",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-day": {
+          "gold": "friday",
+          "full_pred": "Friday",
+          "minus_pred": "Monday",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-day"
+      ],
+      "broken_slots_strict": [
+        "train-day"
+      ],
+      "testable_slots": [
+        "train-arriveby",
+        "train-day"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1370.json",
+      "turn_idx": 5,
+      "label": 0,
+      "query": "No, that covers everything I needed today! Thanks again!",
+      "slots": {
+        "attraction-type": {
+          "gold": "college",
+          "full_pred": "college",
+          "minus_pred": "colleges",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 0,
+      "j4_strict": 1,
+      "broken_slots": [],
+      "broken_slots_strict": [
+        "attraction-type"
+      ],
+      "testable_slots": [
+        "attraction-type"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL3145.json",
+      "turn_idx": 5,
+      "label": 0,
+      "query": "No, could you just give me the area that is in and postcode please?",
+      "slots": {
+        "restaurant-food": {
+          "gold": "portuguese",
+          "full_pred": "portuguese",
+          "minus_pred": "Portuguese",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-food"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL4155.json",
+      "turn_idx": 5,
+      "label": 1,
+      "query": "Well I think we got everything done today. Thanks for the help. Goodbye.",
+      "slots": {
+        "train-arriveby": {
+          "gold": "15:30",
+          "full_pred": "15:30",
+          "minus_pred": "15:30",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-departure": {
+          "gold": "stansted airport",
+          "full_pred": "Stansted airport",
+          "minus_pred": "Stansted airport",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-arriveby",
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL3158.json",
+      "turn_idx": 1,
+      "label": 0,
+      "query": "Yes. Please book it.",
+      "slots": {
+        "attraction-type": {
+          "gold": "swimmingpool",
+          "full_pred": "swimmingpool",
+          "minus_pred": "outdoor pool",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "attraction-type"
+      ],
+      "broken_slots_strict": [
+        "attraction-type"
+      ],
+      "testable_slots": [
+        "attraction-type"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL3897.json",
+      "turn_idx": 10,
+      "label": 0,
+      "query": "Thanks for your time today. It looks like I have all the information I needed. Have a nice day. Goodbye.",
+      "slots": {
+        "attraction-name": {
+          "gold": "cafe jello gallery",
+          "full_pred": "cafe jello gallery",
+          "minus_pred": "cafe jello gallery",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "hotel-name": {
+          "gold": "express by holiday inn cambridge",
+          "full_pred": "Express by Holiday Inn Cambridge",
+          "minus_pred": "Express by Holiday Inn Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "taxi-departure": {
+          "gold": "cafe jello gallery",
+          "full_pred": "Express by Holiday Inn Cambridge",
+          "minus_pred": "cafe jello gallery",
+          "full_ok": false,
+          "minus_ok": true
+        },
+        "taxi-destination": {
+          "gold": "express by holiday inn cambridge",
+          "full_pred": "cafe jello gallery",
+          "minus_pred": "cafe jello gallery",
+          "full_ok": false,
+          "minus_ok": false
+        },
+        "taxi-leaveat": {
+          "gold": "1:00",
+          "full_pred": "1:00",
+          "minus_pred": "I don't have enough information to deter",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "taxi-leaveat"
+      ],
+      "broken_slots_strict": [
+        "taxi-leaveat"
+      ],
+      "testable_slots": [
+        "attraction-name",
+        "hotel-name",
+        "taxi-leaveat"
+      ]
+    },
+    {
+      "dialogue_id": "SNG0616.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "Yes, could I get the restuarant's phone number and postcode?",
+      "slots": {
+        "restaurant-pricerange": {
+          "gold": "expensive",
+          "full_pred": "expensive",
+          "minus_pred": "expensive",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-pricerange"
+      ]
+    },
+    {
+      "dialogue_id": "SNG02006.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "not really. am good to go",
+      "slots": {
+        "taxi-departure": {
+          "gold": "golden wok",
+          "full_pred": "golden wok",
+          "minus_pred": "holy trinity church",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "taxi-departure"
+      ],
+      "broken_slots_strict": [
+        "taxi-departure"
+      ],
+      "testable_slots": [
+        "taxi-departure"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0306.json",
+      "turn_idx": 2,
+      "label": 1,
+      "query": "Ok great thank you for all of your help!",
+      "slots": {
+        "restaurant-people": {
+          "gold": "7",
+          "full_pred": "7",
+          "minus_pred": "7",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-departure": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-people": {
+          "gold": "7",
+          "full_pred": "7",
+          "minus_pred": "7",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-people",
+        "train-departure",
+        "train-people"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL0615.json",
+      "turn_idx": 5,
+      "label": 1,
+      "query": "Ok great and what is the arrival time?",
+      "slots": {
+        "train-day": {
+          "gold": "monday",
+          "full_pred": "Monday",
+          "minus_pred": "Monday",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-departure": {
+          "gold": "birmingham new street",
+          "full_pred": "Birmingham New Street",
+          "minus_pred": "Birmingham New Street",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-leaveat": {
+          "gold": "13:15",
+          "full_pred": "13:40",
+          "minus_pred": "13:40",
+          "full_ok": false,
+          "minus_ok": false
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0286.json",
+      "turn_idx": 7,
+      "label": 0,
+      "query": "Sure that sounds good, I will need 4 tickets please, and the reference number.",
+      "slots": {
+        "train-arriveby": {
+          "gold": "11:30",
+          "full_pred": "11:30",
+          "minus_pred": "11:30",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-arriveby"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL2942.json",
+      "turn_idx": 1,
+      "label": 1,
+      "query": "Thank you very much. that should be it.",
+      "slots": {
+        "attraction-type": {
+          "gold": "park",
+          "full_pred": "park",
+          "minus_pred": "Based on the context, the user initially",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "attraction-type"
+      ],
+      "broken_slots_strict": [
+        "attraction-type"
+      ],
+      "testable_slots": [
+        "attraction-type"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL4125.json",
+      "turn_idx": 3,
+      "label": 1,
+      "query": "no but when is the departure time, so I don't miss it",
+      "slots": {
+        "train-arriveby": {
+          "gold": "13:45",
+          "full_pred": "13:45",
+          "minus_pred": "I don't have enough information to fill ",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-day": {
+          "gold": "sunday",
+          "full_pred": "Sunday",
+          "minus_pred": "south area",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-departure": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "The user has not specified where they wa",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-destination": {
+          "gold": "london liverpool street",
+          "full_pred": "London Liverpool Street",
+          "minus_pred": "The user did not specify a destination f",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ],
+      "broken_slots_strict": [
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ],
+      "testable_slots": [
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1600.json",
+      "turn_idx": 4,
+      "label": 1,
+      "query": "Let's just try booking the same hotel for 1 night please.",
+      "slots": {
+        "hotel-area": {
+          "gold": "east",
+          "full_pred": "east",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "hotel-type": {
+          "gold": "guesthouse",
+          "full_pred": "guesthouse",
+          "minus_pred": "guesthouse",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "hotel-area"
+      ],
+      "broken_slots_strict": [
+        "hotel-area"
+      ],
+      "testable_slots": [
+        "hotel-area",
+        "hotel-type"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1593.json",
+      "turn_idx": 1,
+      "label": 1,
+      "query": "Yes. Book for 5 people, 5 nights starting on Friday.",
+      "slots": {
+        "train-arriveby": {
+          "gold": "15:00",
+          "full_pred": "15:00",
+          "minus_pred": "06:07",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-day": {
+          "gold": "wednesday",
+          "full_pred": "Wednesday",
+          "minus_pred": "Wednesday",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-departure": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "bishops stortford",
+          "full_pred": "Bishops Stortford",
+          "minus_pred": "Bishops Stortford",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-arriveby"
+      ],
+      "broken_slots_strict": [
+        "train-arriveby"
+      ],
+      "testable_slots": [
+        "train-arriveby",
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "MUL2358.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "I would like to go from the Dojo Noodle Bar to Magdalene College. I want to leave the restaurant by 12:15.",
+      "slots": {
+        "attraction-area": {
+          "gold": "west",
+          "full_pred": "west side",
+          "minus_pred": "centre of the town",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "attraction-name": {
+          "gold": "magdalene college",
+          "full_pred": "Magdalene College",
+          "minus_pred": "Magdalene Street",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "attraction-type": {
+          "gold": "college",
+          "full_pred": "college",
+          "minus_pred": "I don't have enough information to deter",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+      ],
+      "broken_slots_strict": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+      ],
+      "testable_slots": [
+        "attraction-area",
+        "attraction-name",
+        "attraction-type"
+      ]
+    },
+    {
+      "dialogue_id": "SNG01332.json",
+      "turn_idx": 0,
+      "label": 1,
+      "query": "No, that will be all. Good bye.",
+      "slots": {
+        "taxi-departure": {
+          "gold": "ashley hotel",
+          "full_pred": "Ashley Hotel",
+          "minus_pred": "restaurant two two",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "taxi-leaveat": {
+          "gold": "10:45",
+          "full_pred": "after 10:45",
+          "minus_pred": "I don't have enough information in the c",
+          "full_ok": true,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "taxi-departure",
+        "taxi-leaveat"
+      ],
+      "broken_slots_strict": [
+        "taxi-departure",
+        "taxi-leaveat"
+      ],
+      "testable_slots": [
+        "taxi-departure",
+        "taxi-leaveat"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1417.json",
+      "turn_idx": 2,
+      "label": 0,
+      "query": "How about 17:15?",
+      "slots": {
+        "train-departure": {
+          "gold": "peterborough",
+          "full_pred": "Peterborough",
+          "minus_pred": "Peterborough",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0785.json",
+      "turn_idx": 4,
+      "label": 1,
+      "query": "Sounds great. I need tickets for 2.",
+      "slots": {
+        "train-day": {
+          "gold": "wednesday",
+          "full_pred": "Wednesday",
+          "minus_pred": "a day that is not specified",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-departure": {
+          "gold": "kings lynn",
+          "full_pred": "Kings Lynn",
+          "minus_pred": "Kings Lynn",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-day"
+      ],
+      "broken_slots_strict": [
+        "train-day"
+      ],
+      "testable_slots": [
+        "train-day",
+        "train-departure",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "MUL0831.json",
+      "turn_idx": 5,
+      "label": 1,
+      "query": "how about for 13:15?",
+      "slots": {
+        "attraction-area": {
+          "gold": "centre",
+          "full_pred": "centre of town",
+          "minus_pred": "centre of town",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "restaurant-area": {
+          "gold": "centre",
+          "full_pred": "centre",
+          "minus_pred": "centre of town",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "restaurant-food": {
+          "gold": "indian",
+          "full_pred": "Indian",
+          "minus_pred": "Turkish cuisine",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "restaurant-name": {
+          "gold": "golden curry",
+          "full_pred": "Golden Curry",
+          "minus_pred": "Golden Curry",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "restaurant-food"
+      ],
+      "broken_slots_strict": [
+        "restaurant-food"
+      ],
+      "testable_slots": [
+        "attraction-area",
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-name"
+      ]
+    },
+    {
+      "dialogue_id": "MUL2063.json",
+      "turn_idx": 2,
+      "label": 1,
+      "query": "I want to arrive Tuesday by 19:00, is that possible.",
+      "slots": {
+        "hotel-day": {
+          "gold": "tuesday",
+          "full_pred": "Tuesday",
+          "minus_pred": "I don't know",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "hotel-name": {
+          "gold": "cambridge belfry",
+          "full_pred": "Cambridge Belfry",
+          "minus_pred": "Cambridge Belfry",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "hotel-people": {
+          "gold": "7",
+          "full_pred": "7",
+          "minus_pred": "I don't know",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "hotel-stay": {
+          "gold": "5",
+          "full_pred": "5",
+          "minus_pred": "I don't know",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "hotel-type": {
+          "gold": "hotel",
+          "full_pred": "hotel",
+          "minus_pred": "hotel",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "train-destination": {
+          "gold": "cambridge",
+          "full_pred": "Cambridge",
+          "minus_pred": "Cambridge",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "hotel-day",
+        "hotel-people",
+        "hotel-stay"
+      ],
+      "broken_slots_strict": [
+        "hotel-day",
+        "hotel-people",
+        "hotel-stay"
+      ],
+      "testable_slots": [
+        "hotel-day",
+        "hotel-name",
+        "hotel-people",
+        "hotel-stay",
+        "hotel-type",
+        "train-destination"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1254.json",
+      "turn_idx": 2,
+      "label": 1,
+      "query": "Yes, I need the room for one guest only. Thank you.",
+      "slots": {
+        "restaurant-area": {
+          "gold": "centre",
+          "full_pred": "centre",
+          "minus_pred": "centre",
+          "full_ok": true,
+          "minus_ok": true
+        },
+        "restaurant-food": {
+          "gold": "italian",
+          "full_pred": "Italian",
+          "minus_pred": "asian oriental",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "restaurant-name": {
+          "gold": "ask",
+          "full_pred": "Ask",
+          "minus_pred": "Ask",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "restaurant-food"
+      ],
+      "broken_slots_strict": [
+        "restaurant-food"
+      ],
+      "testable_slots": [
+        "restaurant-area",
+        "restaurant-food",
+        "restaurant-name"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1799.json",
+      "turn_idx": 1,
+      "label": 1,
+      "query": "CAN I GET THE PHONE NUMBER AND POSTCODE PLEASE",
+      "slots": {
+        "train-day": {
+          "gold": "tuesday",
+          "full_pred": "Tuesday",
+          "minus_pred": "a particular day",
+          "full_ok": true,
+          "minus_ok": false
+        },
+        "train-destination": {
+          "gold": "broxbourne",
+          "full_pred": "Cambridge",
+          "minus_pred": "I don't have enough information to fill ",
+          "full_ok": false,
+          "minus_ok": false
+        }
+      },
+      "j4": 1,
+      "j4_strict": 1,
+      "broken_slots": [
+        "train-day"
+      ],
+      "broken_slots_strict": [
+        "train-day"
+      ],
+      "testable_slots": [
+        "train-day"
+      ]
+    },
+    {
+      "dialogue_id": "MUL2060.json",
+      "turn_idx": 3,
+      "label": 1,
+      "query": "How about trying just for one night, instead?",
+      "slots": {
+        "hotel-pricerange": {
+          "gold": "cheap",
+          "full_pred": "cheap",
+          "minus_pred": "cheap",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "hotel-pricerange"
+      ]
+    },
+    {
+      "dialogue_id": "PMUL1812.json",
+      "turn_idx": 2,
+      "label": 0,
+      "query": "No I just need the phone number. Thanks",
+      "slots": {
+        "train-departure": {
+          "gold": "kings lynn",
+          "full_pred": "King's Lynn",
+          "minus_pred": "King's Lynn",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "train-departure"
+      ]
+    },
+    {
+      "dialogue_id": "MUL1612.json",
+      "turn_idx": 4,
+      "label": 0,
+      "query": "Can I have the reference number.",
+      "slots": {
+        "restaurant-area": {
+          "gold": "east",
+          "full_pred": "East",
+          "minus_pred": "South, West, and East",
+          "full_ok": true,
+          "minus_ok": true
+        }
+      },
+      "j4": 0,
+      "j4_strict": 0,
+      "broken_slots": [],
+      "broken_slots_strict": [],
+      "testable_slots": [
+        "restaurant-area"
+      ]
+    }
+  ]
+}
