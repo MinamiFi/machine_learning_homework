@@ -58,7 +58,7 @@ DELIVERED_LOGS = {
 
 # 交付/报告/附件 里放哪些文档（源路径 → 交付名）
 DELIVERED_DOCS = {
-    "README.md": "项目README_v7.md",
+    "README.md": "项目README_v8.md",
     "exp/README.md": "实验环境说明.md",
     "exp/src/README.md": "代码模块设计.md",
     "exp/docs/L1实验结果.md": "L1_选择质量.md",
@@ -271,6 +271,14 @@ def build(check_only: bool = False) -> int:
     if not check_only:
         att = out / "报告" / "附件"
         att.mkdir(parents=True, exist_ok=True)
+        # 先清掉上一次留下的旧附件。不做这一步的话，改名（比如
+        # 项目README_v7.md → v8.md）会留下两份，交付包里就出现两个
+        # 版本的 README，评审看到会以为文档没同步。
+        expected = set(DELIVERED_DOCS.values()) | {"题目原图.jpg"}
+        for f in att.iterdir():
+            if f.is_file() and f.name not in expected:
+                f.unlink()
+                log.info("清理旧附件：%s", f.name)
         for src_rel, name in DELIVERED_DOCS.items():
             src = root / src_rel
             if _copy_file(src, att / name):
