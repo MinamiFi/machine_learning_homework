@@ -7,7 +7,7 @@
 - **文档版本**：v7 ｜ 2026-11-24 ｜ 接入真 backbone + 修复 `hash()` 随机盐（见[附录 F](#附录-fv6--v7-修订记录接入-api--修复可复现性)）
 - **进度**：环境、模型、数据、标签、`memory`/`scorer`/`eval`/`agent` 四模块代码均已就绪；**L1 选择质量、消融、预算扫描、标签三重校验（覆盖率 + JGA + 模拟抽检 κ）、L2 任务完成率（API backbone）全部跑完**（见 [`exp/docs/L1实验结果.md`](exp/docs/L1实验结果.md)、[`exp/docs/L2任务完成率.md`](exp/docs/L2任务完成率.md)、[`exp/docs/L2_JGA校验.md`](exp/docs/L2_JGA校验.md)、[`exp/docs/标签抽检.md`](exp/docs/标签抽检.md)）；文档数字自检 **181 项全通过**；单元自检 48 项全通过
 
-**📦 一键下载完整交付包**：[`advml-topic3-memory-scoring-delivery.zip`](https://github.com/MinamiFi/machine_learning_homework/releases/download/v1.0-delivery/advml-topic3-memory-scoring-delivery.zip)（约 12 MB，124 文件）—— 报告 md+docx、36 页 PPT、四模块代码、训练日志、消融原始结果、7 张图、14 个权威 run、数据样本、交付说明。全部交付物打成一个包，解压即用。也可在 [Releases 页面](https://github.com/MinamiFi/machine_learning_homework/releases) 查看说明。
+**📦 一键下载完整交付包**：[`advml-topic3-memory-scoring-delivery.zip`](https://github.com/MinamiFi/machine_learning_homework/releases/download/v1.0-delivery/advml-topic3-memory-scoring-delivery.zip)（约 12 MB，127 文件）—— 报告 md+docx、36 页 PPT、四模块代码、训练日志、消融原始结果、7 张图、14 个权威 run、数据样本、交付说明。全部交付物打成一个包，解压即用。也可在 [Releases 页面](https://github.com/MinamiFi/machine_learning_homework/releases) 查看说明。
 
 **快速上手**：
 
@@ -525,7 +525,7 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
 
 | 题目交付物 | 我们的产物 | 状态 | 验收标准 |
 |---|---|---|---|
-| 报告 / 实验报告 | [`交付/报告/实验报告.md`](交付/报告/实验报告.md)（`make_delivery.py` 另生成 docx） | ✅ 约 1 万字（26,075 字符），9 节 + 4 附录 + 28 张表 | 含方法、三基线、消融、失败分析、标签可信度 |
+| 报告 / 实验报告 | [`交付/报告/实验报告.md`](交付/报告/实验报告.md)（`make_delivery.py` 另生成 docx） | ✅ 约 1 万字（29,023 字符，8,541 汉字），9 节 + 4 附录 + 31 张表 | 含方法、三基线、消融、失败分析、标签可信度 |
 | Agent + 打分网络训练推理代码 | `exp/src/` + `exp/scripts/` | ✅ 四模块齐全，L2 与 JGA 主表已用 API backbone 跑出 | `bash exp/scripts/run_all.sh --skip-l2` 一条命令复现全部非 LLM 结果 |
 | 训练日志 | `exp/runs/{ts}_scorer_*/train_history.steps.jsonl`（每 50 步）+ `train_history.json`（每 epoch）+ `result.json` | ✅ | step / epoch / loss / lr 逐行可画曲线；val_auc / 位置基线 / margin 逐 epoch |
 | 消融实验结果 | `exp/runs/*_ablation/` + [`exp/figures/fig2_ablation.png`](exp/figures/fig2_ablation.png) | ✅ 数据 + 折线图（含误差棒） | 原始 json + 配置 + 折线图 |
@@ -533,7 +533,7 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
 | 标签可信度校验（自加） | `exp/docs/反事实删除校验.md`、[`L2_JGA校验.md`](exp/docs/L2_JGA校验.md)、[`标签抽检.md`](exp/docs/标签抽检.md) | ✅ 四个口径完成（含 J4 删除探针裁定 10 条分歧）；κ 为**模拟值**，人工复核仍待做 | 覆盖率口径 **10.56 倍**（同分母配对，位置混淆已排除）；JGA 口径 **30.8 个百分点**（p<0.001）；模拟 κ 标签vsJ3 **0.500**、两判据互相 **0.707**；分槽位（607 段 / 1332 条）显示标签可靠性随槽位类型变化：一次性信息 `drop_pos/full`=**0.16**、可复述信息 0.37（**2.3 倍差**） |
 | 文档数字自检（自加） | `exp/scripts/verify_docs.py` | ✅ **181 项，0 不一致，20 秒** | 文档声称值与实测逐项比对，防止手抄数字漂移 |
 | 单元自检（自加） | `exp/scripts/test_src.py` | ✅ **48 项，1 秒，不加载模型** | 改完 `src/` 立刻能验，不用等 90 秒加载 Qwen |
-| PPT | [`exp/slides/题目三_记忆打分_汇报.pptx`](exp/slides/题目三_记忆打分_汇报.pptx) | ✅ 35 页，面向课程评审 | 五部分：问题与方案 → 数据与标签 → 模型与评测 → 实验结果 → 校验与讨论。每页一个论点，图表为 PowerPoint 原生对象，可现场改数据 |
+| PPT | [`exp/slides/题目三_记忆打分_汇报.pptx`](exp/slides/题目三_记忆打分_汇报.pptx) | ✅ 36 页，面向课程评审 | 五部分：问题与方案 → 数据与标签 → 模型与评测 → 实验结果 → 校验与讨论。每页一个论点，图表为 PowerPoint 原生对象，可现场改数据 |
 
 ---
 
@@ -559,14 +559,14 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
 
 ### 7.1 汇报分工建议（四人）
 
-第 29 组，汇报人为A、B、C、D。PPT 共 35 页，按内容分五部分，**不再在页面里标注讲者与时长**（这类组织信息不属于汇报内容）。若按四人各 6 分钟讲，建议这样切：
+第 29 组，汇报人为A、B、C、D。PPT 共 36 页，按内容分五部分，**不再在页面里标注讲者与时长**（这类组织信息不属于汇报内容）。若按四人各 6 分钟讲，建议这样切：
 
 | 序 | 页码 | 内容 | 交接问题 |
 |---|---|---|---|
 | 1 | 1–9 | 题目要求、四模块结构、数据集与对齐、弱监督标签及其偏差 | 为什么用浅层网络就够？ |
 | 2 | 10–18 | 长历史构造、十组选择器、打分网络、两层评测、填空任务形式 | 标签可信了，选得准不准、答得对不对？ |
 | 3 | 19–26 | L1 主表、预算扫描、消融、L2 主表与分长度、ORACLE 归因 | 为什么压到 20% 还只有 37.8%？ |
-| 4 | 27–35 | 四处负结果、标签三口径、换标签对照、五条结论、局限与改进 | —（接受提问） |
+| 4 | 27–36 | 四处负结果、标签三口径、换标签对照、五条结论、局限与改进、选做二 | —（接受提问） |
 
 切分依据是**数据依赖**而非页数均分：前一位讲完的地基，正好是后一位要用的前提，四段连成一条推理链而不是四份独立汇报。具体谁讲哪一段由组内决定；PPT 页面本身不含任何讲者标记，无需改动即可直接使用。
 
@@ -581,7 +581,7 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
 ├── 交付/                          # 交付物（含 PPT，由 make_delivery.py 生成）
 │   ├── 交付说明.md                # ★ 题目交付物 ↔ 本包文件对照、复现方法
 │   └── 报告/
-│       └── 实验报告.md            # ★ 主报告（约 1 万字，9 节 + 4 附录 + 28 表）
+│       └── 实验报告.md            # ★ 主报告（约 1 万字，9 节 + 4 附录 + 31 表）
 └── exp/                          # 实验环境、代码与全部实验产物（详见 exp/README.md）
     ├── README.md                 # 环境、依赖、内存账、踩坑记录
     ├── env.sh                    # source exp/env.sh 后才跑脚本
@@ -590,7 +590,7 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
     ├── scripts/                  # 29 个可执行脚本（下载、训练、评测、出图、自检）
     ├── src/                      # 四模块实现（memory → scorer → agent → eval）
     ├── figures/                  # 7 张 300dpi 图（make_figures.py 生成）
-    ├── slides/                   # 汇报 PPT（make_ppt.js 生成，35 页 + pdf 预览）
+    ├── slides/                   # 汇报 PPT（make_ppt.js 生成，36 页 + pdf 预览）
     ├── docs/                     # L1 / L2 / 标签三重校验的详细结果
     ├── data/raw/                 # MultiWOZ 2.2 原始 parquet（9.5 MB，可复现起点）
     ├── runs/                     # 14 个权威 run（verify_docs.py 直接读取）
