@@ -47,6 +47,7 @@ AUTHORITATIVE_RUNS = [
     "20261214_105632_resolve_disputes",
     "20261214_121940_eval_l2_summary_l2_sum_v2",
     "20261215_090842_eval_inject_inj_main",
+    "20261222_051826_ablation_metrics",
 ]
 
 # 交付/training_logs 里放哪些运行日志

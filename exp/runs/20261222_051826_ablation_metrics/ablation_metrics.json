@@ -1,0 +1,592 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "l1_n_scenarios": 90,
+  "l2_n_scenarios": 15,
+  "l2_max_slots": 2,
+  "budget": 2048,
+  "l1": {
+    "num_layers": {
+      "1": {
+        "CR": {
+          "mean": 0.7815,
+          "std": 0.0228
+        },
+        "Recall@budget": {
+          "mean": 0.6248,
+          "std": 0.0057
+        },
+        "NDCG@k": {
+          "mean": 0.2147,
+          "std": 0.0024
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.8,
+          "std": 0.1414
+        }
+      },
+      "2": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      },
+      "3": {
+        "CR": {
+          "mean": 0.7815,
+          "std": 0.0105
+        },
+        "Recall@budget": {
+          "mean": 0.6048,
+          "std": 0.0073
+        },
+        "NDCG@k": {
+          "mean": 0.2225,
+          "std": 0.0128
+        },
+        "fill_rate": {
+          "mean": 0.9995,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.9333,
+          "std": 0.0471
+        }
+      },
+      "4": {
+        "CR": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "Recall@budget": {
+          "mean": 0.6071,
+          "std": 0.0086
+        },
+        "NDCG@k": {
+          "mean": 0.2235,
+          "std": 0.0065
+        },
+        "fill_rate": {
+          "mean": 0.9995,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.9333,
+          "std": 0.0943
+        }
+      }
+    },
+    "lr": {
+      "0.0001": {
+        "CR": {
+          "mean": 0.7889,
+          "std": 0.0181
+        },
+        "Recall@budget": {
+          "mean": 0.6231,
+          "std": 0.0084
+        },
+        "NDCG@k": {
+          "mean": 0.2074,
+          "std": 0.008
+        },
+        "fill_rate": {
+          "mean": 0.9995,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2047.0,
+          "std": 0.0816
+        }
+      },
+      "0.0003": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      },
+      "0.001": {
+        "CR": {
+          "mean": 0.8111,
+          "std": 0.0157
+        },
+        "Recall@budget": {
+          "mean": 0.6321,
+          "std": 0.0173
+        },
+        "NDCG@k": {
+          "mean": 0.2132,
+          "std": 0.0188
+        },
+        "fill_rate": {
+          "mean": 0.9995,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.9333,
+          "std": 0.0471
+        }
+      },
+      "0.003": {
+        "CR": {
+          "mean": 0.7963,
+          "std": 0.0052
+        },
+        "Recall@budget": {
+          "mean": 0.6226,
+          "std": 0.0062
+        },
+        "NDCG@k": {
+          "mean": 0.207,
+          "std": 0.0021
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.8,
+          "std": 0.0816
+        }
+      }
+    },
+    "weight_decay": {
+      "0.0": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      },
+      "1e-05": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      },
+      "0.0001": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      },
+      "0.001": {
+        "CR": {
+          "mean": 0.7926,
+          "std": 0.0189
+        },
+        "Recall@budget": {
+          "mean": 0.6187,
+          "std": 0.0103
+        },
+        "NDCG@k": {
+          "mean": 0.2234,
+          "std": 0.0087
+        },
+        "fill_rate": {
+          "mean": 0.9994,
+          "std": 0.0
+        },
+        "tokens": {
+          "mean": 2046.7667,
+          "std": 0.0471
+        }
+      }
+    }
+  },
+  "l2": {
+    "num_layers": {
+      "1": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.3333,
+          "ci_low": 0.1333,
+          "ci_high": 0.6
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1481.3,
+        "prompt_tokens": 2009.7,
+        "total_tokens": 2013.1,
+        "cr": 0.8667,
+        "seconds": 2.94
+      },
+      "2": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2014.2,
+        "cr": 0.8667,
+        "seconds": 1.39
+      },
+      "3": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6
+        },
+        "context_tokens": 1477.7,
+        "prompt_tokens": 2011.6,
+        "total_tokens": 2015.0,
+        "cr": 0.8667,
+        "seconds": 2.6
+      },
+      "4": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6333
+        },
+        "scenario_success": {
+          "mean": 0.1333,
+          "ci_low": 0.0,
+          "ci_high": 0.3333
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6333
+        },
+        "context_tokens": 1479.0,
+        "prompt_tokens": 2011.6,
+        "total_tokens": 2015.0,
+        "cr": 0.8667,
+        "seconds": 0.4
+      }
+    },
+    "lr": {
+      "0.0001": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6333
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6333
+        },
+        "context_tokens": 1480.3,
+        "prompt_tokens": 2010.0,
+        "total_tokens": 2013.0,
+        "cr": 0.8667,
+        "seconds": 2.97
+      },
+      "0.0003": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5333,
+          "ci_low": 0.3667,
+          "ci_high": 0.7
+        },
+        "scenario_success": {
+          "mean": 0.2667,
+          "ci_low": 0.0667,
+          "ci_high": 0.4667
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5333,
+          "ci_low": 0.3667,
+          "ci_high": 0.7
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2013.8,
+        "cr": 0.8667,
+        "seconds": 0.52
+      },
+      "0.001": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4667
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4333,
+          "ci_low": 0.2667,
+          "ci_high": 0.6
+        },
+        "context_tokens": 1469.5,
+        "prompt_tokens": 2006.4,
+        "total_tokens": 2009.7,
+        "cr": 0.8667,
+        "seconds": 1.71
+      },
+      "0.003": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5667,
+          "ci_low": 0.4,
+          "ci_high": 0.7333
+        },
+        "scenario_success": {
+          "mean": 0.3333,
+          "ci_low": 0.1333,
+          "ci_high": 0.6
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5667,
+          "ci_low": 0.4,
+          "ci_high": 0.7333
+        },
+        "context_tokens": 1459.5,
+        "prompt_tokens": 1998.3,
+        "total_tokens": 2001.2,
+        "cr": 0.8667,
+        "seconds": 3.64
+      }
+    },
+    "weight_decay": {
+      "0.0": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2013.6,
+        "cr": 0.8667,
+        "seconds": 0.74
+      },
+      "1e-05": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2014.1,
+        "cr": 0.8667,
+        "seconds": 3.36
+      },
+      "0.0001": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.4667,
+          "ci_low": 0.3,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2014.1,
+        "cr": 0.8667,
+        "seconds": 2.07
+      },
+      "0.001": {
+        "n_slots": 30,
+        "n_scenarios": 15,
+        "slot_acc": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "scenario_success": {
+          "mean": 0.2,
+          "ci_low": 0.0,
+          "ci_high": 0.4
+        },
+        "n_answerable_slots": 30,
+        "ar": {
+          "mean": 0.5,
+          "ci_low": 0.3333,
+          "ci_high": 0.6667
+        },
+        "context_tokens": 1477.5,
+        "prompt_tokens": 2010.7,
+        "total_tokens": 2014.2,
+        "cr": 0.8667,
+        "seconds": 0.58
+      }
+    }
+  },
+  "seconds": 1304.6
+}

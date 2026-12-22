@@ -62,7 +62,7 @@ python3 exp/scripts/jga_check.py --n-dialogues 120 --max-slots 3 --tag jga_main
 python3 exp/scripts/jga_check.py --n-dialogues 607 --max-slots 3 --tag jga_wide   # 全量扩样，2 小时+
 python3 exp/scripts/jga_check.py --n-dialogues 607 --max-slots 3 --resume <dir> --cache-only  # 只用已有缓存出部分结果
 
-python3 exp/scripts/verify_docs.py               # 28 秒，校验文档 202 项数字
+python3 exp/scripts/verify_docs.py               # 28 秒，校验文档 211 项数字
 ```
 
 换机器重装：
@@ -106,7 +106,8 @@ exp/
 │   ├── simulate_spot_check.py    # 模拟抽检 v1（LLM 判据，已证伪）
 │   ├── simulate_spot_check2.py   # 模拟抽检 v2（J2/J3 规则判据）
 │   ├── probe_judge_prompt.py     # 探针：0.5B 判必要性四种写法全退化
-│   ├── verify_docs.py            # 文档数字自检（202 项，28 秒）
+│   ├── run_ablation_metrics.py   # 消融三指标补充（CR/token/槽位准确率）
+│   ├── verify_docs.py            # 文档数字自检（211 项，28 秒）
 │   ├── run_all.sh                # 一条命令复现全部实验
 │   ├── make_figures.py           # 出图（7 张，报告/PPT 用）
 │   ├── make_ppt.js               # 生成 37 页汇报 PPT（pptxgenjs + 主题后处理）

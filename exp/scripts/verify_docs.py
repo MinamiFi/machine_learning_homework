@@ -96,6 +96,15 @@ FROM_RUNS: dict[str, tuple[str, str, float]] = {
     "abl.layers4.auc": ("*_ablation", "rows/3/test_auc_mean", 5e-4),
     "abl.layers1.params": ("*_ablation", "rows/0/n_params", 0),
     "abl.layers4.params": ("*_ablation", "rows/3/n_params", 0),
+    "ablm.layers1.cr": ("*_ablation_metrics", "l1/num_layers/1/CR/mean", 5e-4),
+    "ablm.layers4.cr": ("*_ablation_metrics", "l1/num_layers/4/CR/mean", 5e-4),
+    "ablm.lr1e4.cr": ("*_ablation_metrics", "l1/lr/0.0001/CR/mean", 5e-4),
+    "ablm.lr1e3.cr": ("*_ablation_metrics", "l1/lr/0.001/CR/mean", 5e-4),
+    "ablm.l1.tok": ("*_ablation_metrics", "l1/num_layers/1/tokens/mean", 5e-4),
+    "ablm.l2.layers1.slot": ("*_ablation_metrics", "l2/num_layers/1/slot_acc/mean", 5e-4),
+    "ablm.l2.layers4.slot": ("*_ablation_metrics", "l2/num_layers/4/slot_acc/mean", 5e-4),
+    "ablm.l2.lr3e3.slot": ("*_ablation_metrics", "l2/lr/0.003/slot_acc/mean", 5e-4),
+    "ablm.l2.lr1e4.slot": ("*_ablation_metrics", "l2/lr/0.0001/slot_acc/mean", 5e-4),
     # ---- 反事实删除校验（docs/反事实删除校验.md）----
     # 只认带 position_stratified 的那次（早期版本没有位置控制）
     "cf.test.drop_pos": ("*_counterfactual_test", "conditions/drop_pos/pooled_loss_rate", 5e-4),
@@ -632,7 +641,9 @@ def main() -> int:
         # 消融只认修正后的那次（20261119_085551 配置写错段，结果无效）
         hits = [h for h in sorted(path_of("runs").glob(pattern))
                 if not h.name.endswith("085551_ablation")]
-        if name.startswith("abl."):
+        if name.startswith("ablm."):
+            fname = "ablation_metrics.json"
+        elif name.startswith("abl."):
             fname = "ablation.json"
         elif name.startswith("cf."):
             fname = "counterfactual.json"
