@@ -46,6 +46,7 @@ AUTHORITATIVE_RUNS = [
     "20261124_094210_eval_l2_l2_main_api2",
     "20261214_105632_resolve_disputes",
     "20261214_121940_eval_l2_summary_l2_sum_v2",
+    "20261215_090842_eval_inject_inj_main",
 ]
 
 # 交付/training_logs 里放哪些运行日志
@@ -58,7 +59,7 @@ DELIVERED_LOGS = {
 
 # 交付/报告/附件 里放哪些文档（源路径 → 交付名）
 DELIVERED_DOCS = {
-    "README.md": "项目README_v8.md",
+    "README.md": "项目README_v9.md",
     "exp/README.md": "实验环境说明.md",
     "exp/src/README.md": "代码模块设计.md",
     "exp/docs/L1实验结果.md": "L1_选择质量.md",
@@ -67,6 +68,7 @@ DELIVERED_DOCS = {
     "exp/docs/反事实删除校验.md": "标签校验_反事实删除.md",
     "exp/docs/标签抽检.md": "标签校验_模拟抽检.md",
     "exp/docs/选做2_摘要压缩.md": "选做2_摘要压缩.md",
+    "exp/docs/选做1_错误记忆注入.md": "选做1_错误记忆注入.md",
 }
 
 # 日志里的绝对路径替换（避免把本机目录结构带进仓库）。

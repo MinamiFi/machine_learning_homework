@@ -24,6 +24,8 @@
 | **L2 任务完成率** | ✅ 已跑完（API） | [`docs/L2任务完成率.md`](docs/L2任务完成率.md) | B2 slot_acc **0.3778** / 场景成功率 0.1667 / ctx 1,489 token；ORACLE 0.8444 只用 216 token |
 | 消融实验 | ✅ 已跑完 | `runs/*_ablation/` | 层数/学习率/L2 三因素均无显著影响（见 L1 文档 §2.3） |
 | 标签可信度 | ✅ 三个口径 | [`docs/反事实删除校验.md`](docs/反事实删除校验.md) · [`docs/L2_JGA校验.md`](docs/L2_JGA校验.md) · [`docs/标签抽检.md`](docs/标签抽检.md) | 覆盖率 10.56×、JGA 差 30.8 个百分点、模拟 κ 0.43–0.50 |
+| 选做 1 错误记忆注入 | ✅ 已跑完 | [`docs/选做1_错误记忆注入.md`](docs/选做1_错误记忆注入.md) | 假记忆分位 0.653（needle 0.907）；B2poison 0.267 vs B2clean 0.433（p=0.011） |
+| 选做 2 摘要压缩 | ✅ 已跑完（负结果） | [`docs/选做2_摘要压缩.md`](docs/选做2_摘要压缩.md) | B2S1 0.500 / B2S2 0.467 均不显著，成本 2.79×/4.36× |
 
 > ⚠️ 2026-11-24 修正了两处错误，本页数字均为修正后值：
 > 1. **数据层 system 错位**：MultiWOZ 原始数据一轮内先 system 后 user，原先取 `(usr[t], sys[t])` 是错位的。见根 README 附录 E。
@@ -60,7 +62,7 @@ python3 exp/scripts/jga_check.py --n-dialogues 120 --max-slots 3 --tag jga_main
 python3 exp/scripts/jga_check.py --n-dialogues 607 --max-slots 3 --tag jga_wide   # 全量扩样，2 小时+
 python3 exp/scripts/jga_check.py --n-dialogues 607 --max-slots 3 --resume <dir> --cache-only  # 只用已有缓存出部分结果
 
-python3 exp/scripts/verify_docs.py               # 20 秒，校验文档 181 项数字
+python3 exp/scripts/verify_docs.py               # 28 秒，校验文档 202 项数字
 ```
 
 换机器重装：
@@ -104,10 +106,10 @@ exp/
 │   ├── simulate_spot_check.py    # 模拟抽检 v1（LLM 判据，已证伪）
 │   ├── simulate_spot_check2.py   # 模拟抽检 v2（J2/J3 规则判据）
 │   ├── probe_judge_prompt.py     # 探针：0.5B 判必要性四种写法全退化
-│   ├── verify_docs.py            # 文档数字自检（181 项，20 秒）
+│   ├── verify_docs.py            # 文档数字自检（202 项，28 秒）
 │   ├── run_all.sh                # 一条命令复现全部实验
 │   ├── make_figures.py           # 出图（7 张，报告/PPT 用）
-│   ├── make_ppt.js               # 生成 35 页汇报 PPT（pptxgenjs + 主题后处理）
+│   ├── make_ppt.js               # 生成 37 页汇报 PPT（pptxgenjs + 主题后处理）
 │   ├── md2docx.py                # 报告 md → docx（无 pandoc 环境的轻量转换）
 │   ├── test_src.py               # 四模块单元自检（48 项，1 秒，不加载模型）
 │   └── smoke_test.py             # 三段式自检（加载 Qwen，90 秒）
@@ -124,6 +126,8 @@ exp/
 │   ├── L2_JGA校验.md        # JGA 口径复核（API：full 0.9174 / drop_pos 0.2477）
 │   ├── L2任务完成率.md      # 任务完成率 / AR / token 消耗主表（ORACLE 216 token 84.4%）
 │   ├── 标签抽检.md          # 模拟 Cohen's κ（0.43–0.50），明确非人工校验
+│   ├── 选做1_错误记忆注入.md # 选做 1 完整设计与结果
+│   ├── 选做2_摘要压缩.md     # 选做 2 完整设计与结果（负结果）
 │   └── 标签抽检表.csv       # 60 行抽检表（模拟值已填 50 条，10 条分歧留空）
 ├── figures/                 # 报告/PPT 用图（7 张 300dpi PNG，make_figures.py 生成）
 ├── slides/                  # 汇报 PPT（题目三_记忆打分_汇报.pptx + pdf 预览）

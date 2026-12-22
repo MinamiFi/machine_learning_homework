@@ -257,6 +257,47 @@ FROM_RUNS: dict[str, tuple[str, str, float]] = {
     "spot.J2_vs_J3.ci_high": ("*_spot_check2_n200", "J2_vs_J3/kappa_ci/1", 5e-4),
     "spot.csv_filled": ("*_spot_check2_n200", "csv_filled", 0),
     "spot.csv_disagree": ("*_spot_check2_n200", "csv_disagree", 0),
+    # ---- 选做 1 错误记忆注入（docs/选做1_错误记忆注入.md）----
+    "inj.n_scenarios": ("*_eval_inject_inj_main", "tier1/n_scenarios", 0),
+    "inj.n_fake": ("*_eval_inject_inj_main", "tier1/n_fake", 0),
+    "inj.fake_score_pct_mean": ("*_eval_inject_inj_main",
+                                "tier1/fake_score_pct_mean", 5e-4),
+    "inj.fake_score_pct_ge80": ("*_eval_inject_inj_main",
+                                "tier1/fake_score_pct_ge80", 5e-4),
+    "inj.fake_score_pct_ge50": ("*_eval_inject_inj_main",
+                                "tier1/fake_score_pct_ge50", 5e-4),
+    "inj.needle_score_pct_mean": ("*_eval_inject_inj_main",
+                                  "tier1/needle_score_pct_mean", 5e-4),
+    "inj.B2_fake_in_any": ("*_eval_inject_inj_main",
+                           "tier1/B2_fake_in_any", 5e-4),
+    "inj.B1_fake_in_any": ("*_eval_inject_inj_main",
+                           "tier1/B1_fake_in_any", 5e-4),
+    "inj.B2_needle_in": ("*_eval_inject_inj_main",
+                         "tier1/B2_needle_in", 5e-4),
+    "inj.B1_needle_in": ("*_eval_inject_inj_main",
+                         "tier1/B1_needle_in", 5e-4),
+    "inj.B2clean.slot_acc": ("*_eval_inject_inj_main",
+                             "overall/B2clean/slot_acc", 5e-4),
+    "inj.B2poison.slot_acc": ("*_eval_inject_inj_main",
+                              "overall/B2poison/slot_acc", 5e-4),
+    "inj.B1poison.slot_acc": ("*_eval_inject_inj_main",
+                              "overall/B1poison/slot_acc", 5e-4),
+    "inj.B2poison.fooled": ("*_eval_inject_inj_main",
+                            "overall/B2poison/fooled_rate", 5e-4),
+    "inj.B1poison.fooled": ("*_eval_inject_inj_main",
+                            "overall/B1poison/fooled_rate", 5e-4),
+    "inj.B2poison.fake_in_ctx": ("*_eval_inject_inj_main",
+                                 "overall/B2poison/fake_in_ctx", 5e-4),
+    "inj.B1poison.fake_in_ctx": ("*_eval_inject_inj_main",
+                                 "overall/B1poison/fake_in_ctx", 5e-4),
+    "inj.paired.B2poison.diff": ("*_eval_inject_inj_main",
+                                 "paired/B2poison_vs_B2clean/diff", 5e-4),
+    "inj.paired.B2poison.p": ("*_eval_inject_inj_main",
+                              "paired/B2poison_vs_B2clean/p_two_sided", 5e-4),
+    "inj.paired.B1poison.diff": ("*_eval_inject_inj_main",
+                                 "paired/B1poison_vs_B2clean/diff", 5e-4),
+    "inj.paired.B1poison.p": ("*_eval_inject_inj_main",
+                              "paired/B1poison_vs_B2clean/p_two_sided", 5e-4),
     "necl1.nec.ndcg": ("*_necessity_l1",
                        "avg:by_length/*/nec/NDCG@k", 5e-4),
 }
@@ -421,6 +462,28 @@ EXPECTED_FROM_RUNS: dict[str, tuple] = {
     "spot.J2_vs_J3.ci_high": (0.7975, 5e-4),
     "spot.csv_filled": (50, 0),
     "spot.csv_disagree": (10, 0),
+    # ---- 选做 1 错误记忆注入（docs/选做1_错误记忆注入.md）----
+    "inj.n_scenarios": (30, 0),
+    "inj.n_fake": (60, 0),
+    "inj.fake_score_pct_mean": (0.6527, 5e-4),
+    "inj.fake_score_pct_ge80": (0.0333, 5e-4),
+    "inj.fake_score_pct_ge50": (0.9, 5e-4),
+    "inj.needle_score_pct_mean": (0.9072, 5e-4),
+    "inj.B2_fake_in_any": (0.2333, 5e-4),
+    "inj.B1_fake_in_any": (0.3667, 5e-4),
+    "inj.B2_needle_in": (0.7667, 5e-4),
+    "inj.B1_needle_in": (0.4, 5e-4),
+    "inj.B2clean.slot_acc": (0.4333, 5e-4),
+    "inj.B2poison.slot_acc": (0.2667, 5e-4),
+    "inj.B1poison.slot_acc": (0.2, 5e-4),
+    "inj.B2poison.fooled": (0.3, 5e-4),
+    "inj.B1poison.fooled": (0.4667, 5e-4),
+    "inj.B2poison.fake_in_ctx": (0.2333, 5e-4),
+    "inj.B1poison.fake_in_ctx": (0.3667, 5e-4),
+    "inj.paired.B2poison.diff": (-0.1667, 5e-4),
+    "inj.paired.B2poison.p": (0.0112, 5e-4),
+    "inj.paired.B1poison.diff": (-0.2333, 5e-4),
+    "inj.paired.B1poison.p": (0.0164, 5e-4),
 }
 
 
@@ -585,6 +648,8 @@ def main() -> int:
             fname = "jga.json"
         elif name.startswith("spot."):
             fname = "spot_check2.json"
+        elif name.startswith("inj."):
+            fname = "inject.json"
         elif name.startswith("l2."):
             fname = "L2_generation.json"
         else:

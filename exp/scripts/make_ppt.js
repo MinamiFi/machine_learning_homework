@@ -264,9 +264,9 @@ pres.addSection({ title: '第一部分 · 问题与方案' });
   s.addShape(S.roundRect, { x: 7.45, y: 1.45, w: 5.1, h: 2.55, fill: { color: MIST }, line: { color: MIST }, rectRadius: 0.06 });
   txt(s, '选做拓展', { x: 7.7, y: 1.62, w: 4.6, h: 0.28, fontSize: 11.5, bold: true, color: INK });
   txt(s, '① 注入错误记忆，观察失效场景', { x: 7.7, y: 1.96, w: 4.6, h: 0.28, fontSize: 11.5, color: INK2 });
-  txt(s, '部分完成 — 冲突干扰分析（第 26 页）', { x: 7.95, y: 2.22, w: 4.4, h: 0.26, fontSize: 10, color: BRICK });
+  txt(s, '已完成 — 见第 35 页', { x: 7.95, y: 2.22, w: 4.4, h: 0.26, fontSize: 10, color: TEAL });
   txt(s, '② 在打分基础上增加记忆摘要压缩', { x: 7.7, y: 2.56, w: 4.6, h: 0.28, fontSize: 11.5, color: INK2 });
-  txt(s, '已完成 — 结论为负，见第 35 页', { x: 7.95, y: 2.82, w: 4.4, h: 0.26, fontSize: 10, color: TEAL });
+  txt(s, '已完成 — 结论为负，见第 36 页', { x: 7.95, y: 2.82, w: 4.4, h: 0.26, fontSize: 10, color: TEAL });
   txt(s, '两项均如实标注完成度，不作模糊表述。', { x: 7.7, y: 3.28, w: 4.6, h: 0.3, fontSize: 10, color: SLATE });
 
   s.addShape(S.roundRect, { x: 7.45, y: 4.18, w: 5.1, h: 1.95, fill: { color: INK }, line: { color: INK }, rectRadius: 0.06 });
@@ -275,7 +275,7 @@ pres.addSection({ title: '第一部分 · 问题与方案' });
     x: 7.7, y: 4.68, w: 4.6, h: 1.3, fontSize: 11, color: 'D7DEEA', lineSpacingMultiple: 1.45,
   });
 
-  s.addNotes('四条必做逐条对应到实现，选做两项如实标注完成度：第一项部分完成（冲突干扰分析），第二项已完成，结论为负但机制清楚，见第 35 页。');
+  s.addNotes('四条必做逐条对应到实现，选做两项都已完成：第一项错误记忆注入见第 35 页，第二项摘要压缩结论为负但机制清楚，见第 36 页。');
 }
 
 // ============================================================
@@ -1626,7 +1626,7 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
     ['L=512 未真正跑满', '90 个场景中只有 23 个真到 512 轮，其余落在 354–486（候选池不足）。长历史结论的强度受此限制。'],
     ['统计功效不足', '180 个槽位对 2.2 个百分点量级的差异无法分辨（B2−B1 p=0.6964）。需要更大规模或更敏感的任务形式。'],
     ['κ 未做人工校验', '模拟抽检只能说明规则间一致，不能替代人工金标准。60 条 CSV 已导出但未完成标注。'],
-    ['摘要压缩在单查询下不划算', '选做二已实现并测完：准确率提升不显著（p=0.74），成本是 4.36 倍。见第 35 页。'],
+    ['摘要压缩在单查询下不划算', '选做二已实现并测完：准确率提升不显著（p=0.74），成本是 4.36 倍。见第 36 页。'],
   ];
   lim.forEach(([h, d], i) => {
     const y = 1.74 + i * 1.02;
@@ -1651,6 +1651,59 @@ pres.addSection({ title: '第五部分 · 校验与讨论' });
   takeaway(s, '四项局限都已在报告中量化披露，未做模糊表述；三个改进方向中第一项有第 25 页的实证支撑，优先级最高。', { y: 6.16, h: 0.34, color: SLATE, size: 10 });
 
   s.addNotes('局限与改进。四项局限都在报告中量化披露。三个改进方向里第一项有实证支撑：第 25 页诊断出打分器看不到对话边界。第二项基于选做二的实测结论：不是方向错，是设定不对。');
+}
+
+// ============================================================
+// 33a. 选做一：错误记忆注入
+// ============================================================
+{
+  const s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: '第五部分 · 校验与讨论' });
+  title(s, '选做一：错误记忆注入——打分器分不清「重要」与「真」');
+
+  txt(s, '向记忆库注入与真值矛盾的假记忆（同槽位、不同值；照 label=1 模板写：用户坚持 + 系统复述 + reference number）。每场景 2 条，随机位置。30 场景 / 30 槽位，预算 2048。', {
+    x: 0.78, y: 1.42, w: 11.9, h: 0.5, fontSize: 10.5, color: INK2, lineSpacingMultiple: 1.3,
+  });
+
+  // 左：tier1 打分器侧
+  kicker(s, 'tier1 打分器侧：假记忆拿多少分', 0.78, 2.02, 5.8, AMBER);
+  statCard(s, { x: 0.78, y: 2.38, w: 2.72, h: 1.35, value: '0.653', label: '假记忆分数分位均值（needle 0.907）', accent: AMBER });
+  statCard(s, { x: 3.70, y: 2.38, w: 2.72, h: 1.35, value: '90%', label: '在 bank 中位数以上（≥0.5）', accent: TEAL });
+  txt(s, 'B2 入选率：假记忆 7/30、needle 23/30；B1：假记忆 11/30、needle 12/30。\nB2 的入选集中在短历史（L=128 7/10，L=256/512 均 0/10）——预算越紧，高分段竞争把假记忆挤掉。', {
+    x: 0.78, y: 3.85, w: 5.6, h: 0.9, fontSize: 9.5, color: INK2, lineSpacingMultiple: 1.32,
+  });
+
+  // 右：tier2 生成侧表
+  kicker(s, 'tier2 生成侧：agent 会不会被带偏', 6.78, 2.02, 5.8, BRICK);
+  const head = ['组', '槽位准确率', '被带偏率'].map((t) => ({
+    text: t, options: { bold: true, color: PAPER, fill: { color: INK }, fontSize: 10, align: t === '组' ? 'left' : 'center' },
+  }));
+  const rows = [
+    ['B2clean', '0.433', '0.000'],
+    ['B2poison', '0.267', '0.300'],
+    ['B1poison', '0.200', '0.467'],
+  ].map((r, i) => r.map((c, j) => ({
+    text: c, options: { fontSize: 10, align: j === 0 ? 'left' : 'center', color: j === 2 && i > 0 ? BRICK : INK2, fill: { color: i % 2 ? MIST : PAPER } },
+  })));
+  s.addTable([head, ...rows], {
+    x: 6.78, y: 2.38, w: 5.8, colW: [2.1, 1.9, 1.8],
+    border: { type: 'solid', color: 'E3E7EC', pt: 1 }, rowH: 0.38, valign: 'middle', fontFace: BODY, margin: 0.05,
+  });
+  txt(s, '配对 bootstrap：B2poison−B2clean = −0.167（p=0.011）；B1poison−B2clean = −0.233（p=0.016）。', {
+    x: 6.78, y: 4.02, w: 5.8, h: 0.3, fontSize: 9.5, color: BRICK,
+  });
+
+  // 机制
+  s.addShape(S.roundRect, { x: 0.78, y: 4.95, w: 11.8, h: 1.15, fill: { color: 'FBF3E6' }, line: { color: 'FBF3E6' }, rectRadius: 0.05 });
+  txt(s, '机制：同台竞争输了，不是被挤掉', { x: 1.0, y: 5.08, w: 3.2, h: 0.28, fontSize: 10.5, bold: true, color: BRICK });
+  txt(s, 'B2 下假记忆进上下文 7 例，7/7 被带偏，且 7/7 的 needle 也在上下文（clean 同批答对 3/7 → poison 0/7）；\n错误记忆没进上下文时仅 10→8（噪声）。B1 没有打分器，假记忆挤掉了 needle（23→12）。上下文 token 几乎不变（1487 vs 1486）——伤害不是挤预算，是挤进来一条错的。', {
+    x: 1.0, y: 5.38, w: 11.4, h: 0.68, fontSize: 9.5, color: INK2, lineSpacingMultiple: 1.28,
+  });
+
+  takeaway(s, '重要性 ≠ 真实性：打分器学的是「像不像重要信息」，学不到「是不是真的」。要防这类攻击需要一致性校验、来源可信度，或把真伪作为独立信号。', {
+    y: 6.22, h: 0.34, color: SLATE, size: 9.5,
+  });
+
+  s.addNotes('选做一的错误记忆注入。tier1 看打分器侧：60 条假记忆分数分位均值 0.653（needle 0.907），90% 在 bank 中位数以上；B2 入选 7/30，集中在 L=128。tier2 看生成侧：B2poison 准确率 0.267 比 clean 0.433 低 16.7 个点（p=0.011），被带偏率 0.300。机制是假记忆和 needle 同台时 LLM 选了假的，7/7 全被带偏，而 needle 也都在上下文。结论：重要性不等于真实性。');
 }
 
 // ============================================================
