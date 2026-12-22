@@ -644,7 +644,7 @@ AUC 跨度 0.0013，**与种子间标准差 0.0007 同一量级**。这不是调
     ├── env.sh                    # source exp/env.sh 后才跑脚本
     ├── requirements*.txt         # 依赖（torch 单独走 CPU 索引）
     ├── configs/                  # env / scorer / agent 三份配置
-    ├── scripts/                  # 29 个可执行脚本（下载、训练、评测、出图、自检）
+    ├── scripts/                  # 32 个可执行脚本（下载、训练、评测、出图、自检）
     ├── src/                      # 四模块实现（memory → scorer → agent → eval）
     ├── figures/                  # 7 张 300dpi 图（make_figures.py 生成）
     ├── slides/                   # 汇报 PPT（make_ppt.js 生成，37 页 + pdf 预览）
